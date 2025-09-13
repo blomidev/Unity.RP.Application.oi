@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Unity Role Play - Staff Application</title>
+<style>
+/* ===== Body & Container ===== */
+body {
+  font-family: Tahoma, sans-serif;
+  background: linear-gradient(135deg, #0d0d0d, #1a1a2e);
+  color: #fff;
+  text-align: center;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.container {
+  background: rgba(255,255,255,0.05);
+  padding: 40px;
+  border-radius: 20px;
+  width: 360px;
+  box-shadow: 0 0 20px rgba(0,123,255,0.5);
+  backdrop-filter: blur(10px);
+}
+
+/* ===== Server Logo & Name ===== */
+.server-logo {
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 20px auto;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 4px solid #00aaff;
+  box-shadow: 0 0 15px rgba(0,170,255,0.7);
+}
+.server-logo img { width:100%; height:100%; object-fit:cover; }
+
+.server-name {
+  font-size:28px;
+  color:#00aaff;
+  margin-bottom:20px;
+  text-shadow:0 0 10px rgba(0,170,255,0.8);
+}
+
+/* ===== Form Styles ===== */
+input, textarea {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0;
+  border: 2px solid #00aaff;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.1);
+  color: #fff;
+  outline: none;
+  transition: 0.3s;
+}
+input:focus, textarea:focus {
+  border-color: #fff;
+  background: rgba(0,170,255,0.2);
+}
+button {
+  background: #00aaff;
+  color: #fff;
+  border: none;
+  padding: 12px;
+  width: 100%;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+}
+button:hover { background: #0077cc; transform: scale(1.05); }
+
+/* ===== Staff Section ===== */
+.staff-card {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  background: rgba(0,0,0,0.2);
+  padding: 20px;
+  border-radius: 12px;
+  margin-top: 30px;
+  box-shadow: 0 0 15px rgba(0,170,255,0.5);
+  width: 90%;
+}
+
+.staff-member {
+  position: relative;
+  text-align: center;
+  cursor: pointer;
+  margin: 15px 0;
+  transition: transform 0.3s;
+}
+
+.staff-member img {
+  width:80px;
+  height:80px;
+  border-radius:50%;
+  border:3px solid;
+  box-shadow:0 0 10px;
+  transition: transform 0.3s, box-shadow 0.3s;
+  z-index: 1;
+}
+
+.staff-member .name { color:#fff; font-size:14px; margin-top:6px; }
+
+.discord-tag {
+  position:absolute;
+  top:50%;
+  left:105%;
+  transform: translateY(-50%);
+  background: rgba(0,0,0,0.85);
+  padding: 4px 10px;
+  border-radius:6px;
+  font-size:12px;
+  opacity:0;
+  z-index:10;
+  white-space: nowrap;
+  transition: opacity 0.3s, transform 0.3s;
+}
+
+.staff-member:hover .discord-tag { opacity:1; transform: translateY(-50%) translateX(5px); }
+.staff-member:hover img { transform: scale(1.3); }
+
+.owners img { border-color:#0087a8; box-shadow:0 0 10px #0087a8; }
+.founders img { border-color:#5e0000; box-shadow:0 0 10px #5e0000; }
+.developers img { border-color:#8400ff; box-shadow:0 0 10px #8400ff; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- Server Logo -->
+  <div class="server-logo">
+    <img src="https://cdn.discordapp.com/icons/1396238536004603924/a_76833afe5e4c39fa56bc67d1d679d209.gif?size=1024" alt="Logo">
+  </div>
+  <div class="server-name">Unity Role Play</div>
+
+  <!-- Application Form -->
+  <form id="applicationForm">
+    <input type="text" placeholder="📝 Full Name" required>
+    <input type="text" placeholder="🏙 State / Wilaya" required>
+    <input type="text" placeholder="🌍 Country" required>
+    <input type="text" placeholder="🎮 In-Game Name" required>
+    <input type="number" placeholder="🎂 Age" required>
+    <textarea placeholder="💼 Experience" required></textarea>
+    <textarea placeholder="⚡ How can you help the server?" required></textarea>
+    <input type="text" placeholder="📊 Activity (hours/days)" required>
+    <input type="text" placeholder="📧 Discord Username" required>
+    <button type="submit">🚀 Submit</button>
+  </form>
+
+  <!-- Show Staff Button -->
+  <button id="showStaffBtn" style="margin-top:20px;">👥 Show Staff</button>
+
+  <!-- Staff Card -->
+  <div class="staff-card" id="staffCard">
+    <strong style="color:#0087a8;">Owners</strong>
+    <div class="staff-member owners">
+      <img src="https://cdn.discordapp.com/avatars/1248619630898053120/cdadc0e3ded55fcba8f6bc09418bfc39.png?size=1024">
+      <div class="name">ABDOU GS</div>
+      <div class="discord-tag">abdou31wahran</div>
+    </div>
+    <div class="staff-member owners">
+      <img src="https://cdn.discordapp.com/avatars/1173371331950149766/b03222b5d5aa35550aa251e39dcb9961.gif?size=1024">
+      <div class="name">MOHA BGBG</div>
+      <div class="discord-tag">mohabgbg16</div>
+    </div>
+    <div class="staff-member owners">
+      <img src="https://cdn.discordapp.com/avatars/999432620351967332/a_d9da27d12871649bbffe2d5ece08e775.gif?size=1024">
+      <div class="name">FIANSO 2</div>
+      <div class="discord-tag">1s8w2</div>
+    </div>
+
+    <strong style="color:#5e0000;">Founders</strong>
+    <div class="staff-member founders">
+      <img src="https://cdn.discordapp.com/avatars/1193248347159543808/cf0309e01c7765e2a5ffacb7f3c5bd59.png?size=1024">
+      <div class="name">YOUCEF</div>
+      <div class="discord-tag">youcef_dz88</div>
+    </div>
+    <div class="staff-member founders">
+      <img src="https://cdn.discordapp.com/avatars/1378744171275358218/21a5e1d03ca2b26f132e864446c67144.png?size=1024">
+      <div class="name">YAMHA</div>
+      <div class="discord-tag">mirou__yamaha46</div>
+    </div>
+
+    <strong style="color:#8400ff;">Developer</strong>
+    <div class="staff-member developers">
+      <img src="https://cdn.discordapp.com/avatars/706290299005042698/df752afbbd4349a466563855c6fc35ba.png?size=1024">
+      <div class="name">SHIRO</div>
+      <div class="discord-tag">thereal.shiro</div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===== Webhook Submission =====
+const webhookURL = "https://discord.com/api/webhooks/1416230806107455598/RE3rC-7ULSAUQpY3OxLylZe56JnZ7Foru_9y5Uw1D8-Q_TXqjxh1jMdbPf8GstG9i1o2";
+
+document.getElementById("applicationForm").addEventListener("submit", async function(e){
+  e.preventDefault();
+  const inputs = this.querySelectorAll("input, textarea");
+
+  // جلب IP
+  let userIP = "Unknown";
+  try {
+    const res = await fetch("https://api.ipify.org?format=json");
+    const data = await res.json();
+    userIP = data.ip;
+  } catch(err) { console.error("IP fetch failed", err); }
+
+  // الوقت الحالي
+  const currentTime = new Date().toLocaleString();
+
+  const discordData = {
+    content: "@here",
+    username: "Unity RP Application",
+    avatar_url: "https://cdn.discordapp.com/icons/1396238536004603924/a_76833afe5e4c39fa56bc67d1d679d209.gif?size=1024",
+    embeds:[{
+      title: "📝 Staff Application",
+      color: 3447003,
+      fields:[
+        {name:"👤 Full Name", value: inputs[0].value, inline:true},
+        {name:"🏙 State / Wilaya", value: inputs[1].value, inline:true},
+        {name:"🌍 Country", value: inputs[2].value, inline:true},
+        {name:"🎮 In-Game Name", value: inputs[3].value, inline:true},
+        {name:"🎂 Age", value: inputs[4].value, inline:true},
+        {name:"💼 Experience", value: inputs[5].value},
+        {name:"⚡ Contribution", value: inputs[6].value},
+        {name:"📊 Activity (hours/days)", value: inputs[7].value, inline:true},
+        {name:"📧 Discord Username", value: inputs[8].value, inline:true},
+        {name:"🌐 IP Address", value: userIP, inline:true},
+        {name:"⏰ Submitted At", value: currentTime, inline:true}
+      ],
+      timestamp: new Date()
+    }]
+  };
+
+  fetch(webhookURL, {
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify(discordData)
+  })
+  .then(r => {
+    if(r.ok){ alert("✅ Application sent successfully!"); this.reset(); }
+    else { alert("❌ Error, try again!"); }
+  })
+  .catch(err => { console.error(err); alert("❌ Error, try again!"); });
+});
+
+// ===== Show Staff Toggle =====
+document.getElementById("showStaffBtn").addEventListener("click", () => {
+  const card = document.getElementById("staffCard");
+  card.style.display = card.style.display === "flex" ? "none" : "flex";
+});
+</script>
+</body>
+</html>
